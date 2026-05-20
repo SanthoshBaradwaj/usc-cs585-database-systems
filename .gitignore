@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+*.egg-info/
+.pytest_cache/
+
+# Large image datasets (keep notebooks, exclude raw training images)
+HW/HW5/Cats/
+HW/HW5/Dogs/
+HW/HW5/data/
+
+# Archives
+*.zip
+*.rar
+*.tar.gz
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+Database Systems*.pdf

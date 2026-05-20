@@ -1,0 +1,62 @@
+INTRODUCTION
+DB function: 9 points last page in intro slide
+
+Weak Entity - Strong Rel
+
+When PK in one table is also present as PK constraint in another related table
+FK should not be null (Existence dependance)
+
+RELATIONAL MODELLING
+Select, Project, Union, Intersect, Difference, Product, Join, Divide - only 8 relational operators
+
+DDL - Create, unique, drop, alter, check, primary key, foreign key
+DML - Insert, select, where, groupby, having, order by, update, delete,commit, rollback - aggregate functions, special operators
+
+TO READ
+
+SQL 
+  
+  --INNER join
+  select * from test join test1 on(test.id = test1.id);
+  select * from test, test1 where test.id = test1.id; 
+   select * from test inner join test1 on(test.id = test1.id);
+  
+  --Natural Join
+  select * from test1 join test using (id);
+  select * from test1 natural join test;
+  
+  --Outer Join
+   select * from test left OUTER join test1 on(test.id = test1.id);
+    select * from test right join test1 on(test.id = test1.id);
+	
+ANY/ALL
+Any - 
+(M==6) OR (M==8) OR (M==10) 
+M IN (6,8,10) 
+M = ANY (6,8,10)
+
+USER_SEQUENCES - default sequence in mysql
+
+
+TRANSACTION MANAGEMENT
+
+1) Concurrency - what can go wrong
+Lost Update, Uncommitted Data, Inconsistent Retreieval
+Inconsistent retrieval is also called a 'dirty read'.
+Look up: non-repeatable reads, phantom row reads.
+
+How to prevent concurreny losses - Concurrency Scheduler with Locks
+
+Methods of Locks: Normal Lock (Lock), Pessimistic
+Types of Locks: Binary, Exclusive, Shared
+
+Reading (Shared Rock) - Write (Exclusive Lock)
+
+2PL : How transactions acquire and Release locks . Guaranteed Serialization but deadlocks can happen (Growing/Shrinking phase)
+
+DISTRIBUTED REQUESTS/TRANSACTION
+Remote request, Remote transactions, distributed request, distributed transactions
+
+
+Ref
+DB Textbook - page 564, 12.7 - characteristics of distributed databases

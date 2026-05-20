@@ -1,0 +1,96 @@
+Structural and data dependence example - week 1 intro
+
+DATA FLOW
+A graph DB offers the most flexible way, via nodes and edges to model data and
+relationships.
+Specifically, a ‘triple store’ ie. (subject,predicate,object), can be used.
+A highly effective, powerful and conceptually simple way to analyze
+data, is to employ ‘dataflow’. Name two uses of dataflow that you learned from the
+course (we covered three).
+
+a. Pig Latin, for MapReduce tasks
+b. TensorFlow, for neural network architectures
+Data can also be processed in multiple stages (pipelining). Name two architectures we
+covered, that permit such multistage data analysis.
+a. YARN, ie. MapReduce v2
+b. BSP
+
+A. A deep CNN (with 26 layers, pictured above) is used to train the network, using existing patient scans and
+hand-labeled (derived from doctors’ diagnoses) results. Of the 880K diagnoses available as ‘past data’, a large
+fraction would be used for training, after which the network is ready to classify unseen data; the rest of the prior
+data is treated as ‘test data’, to evaluate the accuracy of prediction. The network would need to be tuned
+(number of layers, neurons in each layer, learning rate, momentum) in order to end up with a small-enough
+error rate. After this, the network can be deployed, and diagnose new patients’ scans into one of 5 different
+classes (No DR through Proliferative DR).
+We aren’t concerned with initial error levels because each new misclassified input (as verified by a doctor)
+would be used as training data
+(along with the prior 880K inputs) to improve classification accuracy - over time,
+the network will only get asymptotically better at this, never worse.
+
+
+Everyday human activity: automobile traffic during rush hour
+b. Agricultural:
+bushels of corn grown last year
+c. Climate/weather-related:
+amount of annual rainfall for last year
+d. Consumer-related:
+number of Walmart stores
+e. Environmental:
+locations of ‘superfund’ (nuclear waste processors)
+f. Education-related:
+number of universities
+g. Energy-related:
+locations of coal-fired generators
+h: Financial:
+median home price
+i. Health/medical:
+% of obese people
+j. Public safety-related:
+number of homicides last year
+k: Science/engineering/tech-related:
+locations of national laboratories
+
+Name 4 distinct sources/practices that resulted in such “old school” data.
+
+A.
+Census collection Weather data Data warehousing Banks: checking/savings, loans Stock market
+
+Data Viz: 
+Todays BI is a quantum leap compared to the above - name/describe briefly, three ways
+in which it is much better today.
+
+1. Interactivity, animation
+2. Real-time (or near-real-time) processing, ie continuous analytics
+3. Cloud processing
+4. Mobile dashboards
+
+What are three current/emerging trends that are alternatives to the  mining/learning and ongoing usage?
+A.
+1. Using the cloud.
+2. Using VMs or containers [VirtualBox, Docker, Kubernetes...]
+3. Using a platform.
+...
+
+What are a couple of ways by which you could make the above depiction more
+informative (ie. how would you improve it), if you could gather more data?
+
+A.
+1. We could create a ‘bubble’ chart, with readership/viewership info - bigger bubbles
+mean a bigger audience.
+2. We could indicate, using a bar chart for example, how many news items each outlet
+publishes, each day/month/year...
+
+----------
+Why AGI doesnt rely on data
+
+An AGI system would be expected to learn concepts/features related to the world (everything from physical phenomena (eg. rain), bodily and mental feelings, human
+behavior, etc) by experiencing the world directly, and reason/act using them. Such concepts become categorized, and generalized, and interlinked with other concepts,
+forming a giant knowledge graph of sorts. For all this, we don’t need large amounts of training data [in the real world, humans and animals, don’t]. In contrast, a standard DL
+network, lacking any features, solely relies on input, to learn to categorize - that is the reason it needs excessive amounts of data.
+
+
+Column family databse are Vertically fragmented 
+while others are horizontally fragmented
+
+
+Interactive plots for de-clutter the graph 

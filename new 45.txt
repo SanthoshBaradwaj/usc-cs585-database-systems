@@ -1,0 +1,51 @@
+
+good morning folks; We are team name it now. Today we are going to be presenting about the relationship between crimes and socio economic factors in los angeles.
+
+Today we as a team are going to walk you all through the core concepts of this research. Here is the high level agenda.
+
+I have been living in LA for over a year now. I perosnally htink that LA is unsafe because of large homeless population, gang activity, and a high rate of violent crimes
+In 2021, the avg crime rate in Los Angeles is 370, which is 1.25 times higher than the U.S. average. It was higher than in 87.5% U.S. cities. If you can see in this graph, areas like compton, huntington park and rowland have a crime rate of more than 1000 and areas like chino hills, orange county, thousand oaks are relatively much safer with a crime rate less than 50. Pretty imbalanced, right ?
+
+Crime Index is based on the crime rate per 1,000 population for all crimes in a specific neighborhood or city. For ex: A city with a crime index of 80% means that it is safer than 80% of neighbourhood in America. The different crimes include Property Crime, Murder, Rape, Robbery, Assault, Burglary, Theft etc
+The crime index of LA is 14. 
+
+In the last 5 years Los Angeles has seen increasing violent crime and the crime rate in LA has been skyrocketing the past decade. 
+Several research results reveal that the factors which influence the crime rate in our society are drug/alcohol abuse, unemployment, poverty, politics, hate crime, economic background, and religion.
+
+Previous research indicates that low socioeconomic status is related to a higher crime rate. We want
+to explore deeper into this fact and present our findings in an elaborate manner. So a high level goals of this project is to collect information from datasources like census tract and crime data, preprocess and clean the data to suit the regression models for feature selection and optimally determine the set of features that has maximum correlation magnitude to the crime dataset.
+
+Overall, we aim to identify features representing socio-economic patterns in violent crimes committed over the years as well as to predict violent crime rate for future years.
+
+The problem we are trying to solve matches well with the SDGs like #3 Good Health and well-being and #11 Sustainable Cities and communities.
+
+
+Limitation and challenges:
+
+API:
+
+Wrt to getting census data, there are over 10 different federal APIs and other summarized data from open source providers.
+To understand and get the data from these APIs, we had to study several documentation and watch videos to get basic ideas on how to query for data which were challenging.
+
+Geocoding - process of taking a location, such as an address or the name of a place, and returning geographic coordinates with latitude and longitude.
+
+crime data - lat, long only
+
+mapping it to crime data and the census data (has census tract) was challenging
+we had to use FCC (fedreal communication commision) government APIs to make the geocoding possible. Api accepts only 5000 requests in one go. we had to re-run the api multiple time to geocode all the available data points.
+
+Correlation: since we had a lot of features, the data contained highly correlated columns like median household salary between 500 to 1000 and another similar column like median household salary between 1000 to 1200. So we had to remove similar columns to make the model more powerful. Inititally it was a bit challenging and later we found an algorithm online that removes common features and make the data usable.
+
+Feature selection: There were 900 features initially, running fwd selection for 900 features was very time consuming.
+therefore testing diff ML models was a very difficult.
+
+Compute power : Since we are dealing with a lot of data and when running models like random forest, the number of leafs keep increasing therefore taking longer time and compute power.
+
+sparse data: Since the crime data obtained from census tract and the LA crime data is very sparse, future improvements would be to use spatio-temporal regression to extract more meaningful insights by considering period of two years to predict the 3rd year and follow similar approach for all the 10 years of data.
+
+
+
+
+
+
+

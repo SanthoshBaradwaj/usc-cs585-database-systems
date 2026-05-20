@@ -1,0 +1,75 @@
+DB Hw 3
+
+
+Spatial Database Queries
+-------------------------------------------------------------------------------------------------------------------------
+create table SpatialLocationInfo(name varchar, geom geometry(POINT));
+
+insert into SpatialLocationInfo values('Abhiruchi Grill', ST_GeomFromText('POINT(-118.4096879 34.0175955)')), ('New Amy Church', ST_GeomFromText('POINT(-118.3067361 34.0338421)')), ('Chipotle', ST_GeomFromText('POINT(-118.2827249 34.0169153)')), ('USC Coliseum', ST_GeomFromText('POINT(-118.2860985 34.0128125)')), ('DMV Hope St', ST_GeomFromText('POINT(-118.2788051 34.017762192)')), ('Home', ST_GeomFromText('POINT(-118.2900605 34.0112773)')), ('NaturalHsMuseum', ST_GeomFromText('POINT(-118.2887006 34.0184759)')), ('Ralphs_Sally', ST_GeomFromText('POINT(-118.2913061 34.0314205)')), ('SouthBroadwaySt', ST_GeomFromText('POINT(-118.2831434 34.00779)')), ('Seven Eleven', ST_GeomFromText('POINT(-118.3088122 34.0403605)')), ('ShellPetrolStn', ST_GeomFromText('POINT(-118.3088122 34.0403605)')), ('USCCampusCentre', ST_GeomFromText('POINT(-118.2763635 34.0197334)')), ('W 41st Pl', ST_GeomFromText('POINT(-118.2782551 34.0111471)'));
+
+Output: INSERT 0 13
+
+Query returned successfully in 34 msec.
+
+
+-------------------------------------------------------------------------------------------------------------------------
+Select * from SpatialLocationInfo; 
+
+"Abhiruchi Grill"	"010100000048049953389A5DC04487C09140024140"
+"New Amy Church"	"01010000002A807390A1935DC02E5D1CF054044140"
+"Chipotle"	"0101000000F4D02D2A18925DC0A926D2472A024140"
+"USC Coliseum"	"0101000000D13B15704F925DC0713D0AD7A3014140"
+"DMV Hope St"	"0101000000509D58F1D7915D4065DF100846024140"
+"Home"	"01010000002157EA5990925DC0F657D98871014140"
+"NaturalHsMuseum"	"01010000007AD514127A925DC0D021156B5D024140"
+"Ralphs_Sally"	"0101000000052857C2A4925DC045F6419605044140"
+"SouthBroadwaySt"	"010100000002C57E051F925DC0309E4143FF004140"
+"Seven Eleven"	"0101000000C6E63E94C3935DC06DC669882A054140"
+"ShellPetrolStn"	"0101000000C6E63E94C3935DC06DC669882A054140"
+"USCCampusCentre"	"0101000000B89388F0AF915DC0C7D1C19F86024140"
+"W 41st Pl"	"01010000007E9C7AEECE915DC0FEF8A6446D014140"
+
+Query returned successfully in 56 msec.
+-------------------------------------------------------------------------------------------------------------------------
+
+select name, geom<->ST_MakePoint(-118.2900605,34.0112773) as LocationDistance from SpatialLocationInfo where name<>'Home' order by LocationDistance;
+
+"USC Coliseum"	0.004249033188857031
+"NaturalHsMuseum"	0.007325924512982926
+"SouthBroadwaySt"	0.00774645297539204
+"Chipotle"	0.009251922576407171
+"W 41st Pl"	0.011806117956381855
+"DMV Hope St"	0.012989913525944776
+"USCCampusCentre"	0.01609700084518109
+"Ralphs_Sally"	0.020181675490404616
+"New Amy Church"	0.02805790146108359
+"Seven Eleven"	0.03460431729033377
+"ShellPetrolStn"	0.03460431729033377
+"Abhiruchi Grill"	0.11979413375453601
+
+-------------------------------------------------------------------------------------------------------------------------
+
+select name, geom<->ST_MakePoint(-118.2900605,34.0112773) as LocationDistance from SpatialLocationInfo where name<>'Home' order by LocationDistance limit 4;
+
+"NaturalHsMuseum"	0.0058076454029958305
+"USC Coliseum"	0.01000194859933779
+"Chipotle"	0.011851992145534727
+"Ralphs_Sally"	0.013567936113299357
+-------------------------------------------------------------------------------------------------------------------------
+
+SELECT ST_AsText(ST_ConvexHull( ST_Collect( ST_GeomFromText('MULTIPOINT(-118.4096879 34.0175955,-118.3067361 34.0338421,-118.2827249 34.0169153,-118.2860985 34.0128125,-118.2788051 34.0177621,-118.2900605 34.0112773,-118.2887006 34.0184759,-118.2913061 34.0314205,-118.2831434 34.00779,-118.3088122 34.0403605,-118.4112538 34.0247836,-118.2763635 34.0197334,-118.2782551 34.0111471)')
+)) );
+
+POLYGON((-118.2831434 34.00779,-118.4096879 34.0175955,-118.4112538 34.0247836,-118.3088122 34.0403605,-118.2913061 34.0314205,-118.2763635 34.0197334,-118.2782551 34.0111471,-118.2831434 34.00779))
+"POLYGON((-118.2831434 34.00779,-118.4096879 34.0175955,-118.4112538 34.0247836,-118.3088122 34.0403605,-118.2913061 34.0314205,-118.2763635 34.0197334,-118.2782551 34.0111471,-118.2831434 34.00779))"
+
+-------------------------------------------------------------------------------------------------------------------------
+
+select ST_AsText(ST_MakeLine(ST_MakePoint(-118.2900605,34.0112773), ST_MakePoint(dat.xcoordinate, dat.ycoordinate))) from (select ST_X(geom) as xcoordinate, ST_Y(geom) as ycoordinate from SpatialLocationInfo where name<>'Home' order by geom<->ST_MakePoint(-118.2900605,34.0112773) limit 4) dat;
+  
+"LINESTRING(-118.2900605 34.0112773,-118.2860985 34.0128125)"
+"LINESTRING(-118.2900605 34.0112773,-118.2887006 34.0184759)"
+"LINESTRING(-118.2900605 34.0112773,-118.2831434 34.00779)"
+"LINESTRING(-118.2900605 34.0112773,-118.2827249 34.0169153)"
+
+-------------------------------------------------------------------------------------------------------------------------

@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://earth.google.com/kml/2.0">
+<Document>
+<Style id="z1">
+<IconStyle><Icon><href>http://www.google.com/intl/en_us/mapfiles/ms/micons/blue-dot.png</href></Icon></IconStyle>
+</Style>
+<Style id="SpatialPolygonStyle"><LineStyle><color>ff0000ff</color></LineStyle><PolyStyle><color>6414001E</color></PolyStyle></Style>
+<Style id="SpatialLineStyle"><LineStyle><color>ff00ffff</color></LineStyle><PolyStyle><fill>0</fill></PolyStyle></Style>
+<Placemark><name>Abhiruchi Grill Restaurant</name>
+<styleUrl>#z1</styleUrl><Point><coordinates>-118.4096879, 34.0175955</coordinates></Point>
+</Placemark>
+<Placemark><name>New Amy Church</name>
+<styleUrl>#z1</styleUrl><Point><coordinates>-118.3067361,34.0338421</coordinates></Point>
+</Placemark>
+<Placemark><name>Chipotle</name>
+<styleUrl>#z1</styleUrl><Point><coordinates>-118.2827249,34.0169153</coordinates></Point>
+</Placemark>
+<Placemark><name>USC Coliseum</name>
+<styleUrl>#z1</styleUrl><Point><coordinates>-118.2860985,34.0128125</coordinates></Point>
+</Placemark>
+<Placemark><name>DMV Hope St</name>
+<styleUrl>#z1</styleUrl><Point><coordinates>-118.2788051,34.0177621</coordinates></Point>
+</Placemark>
+<Placemark><name>Home</name>
+<styleUrl>#z1</styleUrl><Point><coordinates>-118.2900605,34.0112773</coordinates></Point>
+</Placemark>
+<Placemark><name>Natural History Museum</name>
+<styleUrl>#z1</styleUrl><Point><coordinates>-118.2887006,34.0184759</coordinates></Point>
+</Placemark>
+<Placemark><name>Ralphs Sally</name>
+<styleUrl>#z1</styleUrl><Point><coordinates>-118.2913061,34.0314205</coordinates></Point>
+</Placemark>
+<Placemark><name>South Broadway Street</name>
+<styleUrl>#z1</styleUrl><Point><coordinates>-118.2831434,34.00779</coordinates></Point>
+</Placemark>
+<Placemark><name>Seven Eleven</name>
+<styleUrl>#z1</styleUrl><Point><coordinates>-118.3088122,34.0403605</coordinates></Point>
+</Placemark>
+<Placemark><name>ShellPetrolStation</name>
+<styleUrl>#z1</styleUrl><Point><coordinates>-118.4112538,34.0247836</coordinates></Point>
+</Placemark>
+<Placemark><name>USC Campus Centre</name>
+<styleUrl>#z1</styleUrl><Point><coordinates>-118.2763635,34.0197334</coordinates></Point>
+</Placemark>
+<Placemark><name>W 41st Pl</name>
+<styleUrl>#z1</styleUrl><Point><coordinates>-118.2782551,34.0111471</coordinates></Point>
+</Placemark>
+
+<Placemark>
+<styleUrl>#SpatialPolygonStyle</styleUrl>
+<Polygon>
+<outerBoundaryIs>
+<LinearRing>
+<coordinates> -118.2831434,34.00779 -118.4096879,34.0175955 -118.4112538,34.0247836 -118.3088122,34.0403605 -118.2913061,34.0314205 -118.2763635,34.0197334 -118.2782551,34.0111471 -118.2831434,34.00779</coordinates>
+</LinearRing>
+</outerBoundaryIs>
+</Polygon>
+</Placemark>
+
+<Placemark>
+<styleUrl>#SpatialLineStyle</styleUrl>
+<LineString>
+<coordinates>-118.2900605,34.0112773 -118.2860985,34.0128125</coordinates>
+</LineString>
+</Placemark>
+
+<Placemark>
+<styleUrl>#SpatialLineStyle</styleUrl>
+<LineString>
+<coordinates>-118.2900605,34.0112773 -118.2887006,34.0184759</coordinates>
+</LineString>
+</Placemark>
+
+<Placemark>
+<styleUrl>#SpatialLineStyle</styleUrl>
+<LineString>
+<coordinates>-118.2900605,34.0112773 -118.2831434,34.00779</coordinates>
+</LineString>
+</Placemark>
+
+<Placemark>
+<styleUrl>#SpatialLineStyle</styleUrl>
+<LineString>
+<coordinates>-118.2900605,34.0112773 -118.2827249,34.0169153</coordinates>
+</LineString>
+</Placemark>
+</Document>
+</kml>

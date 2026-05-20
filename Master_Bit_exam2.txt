@@ -1,0 +1,122 @@
+---------DB Connectivity--------
+
+DB Middleware: Provides an interface b/w web/mobile application and DB
+MS Universal Data Access (UDA)
+ODBC - Interface to access database servers
+ODBC Arch - Creation of driver manager using API, configuring driver manager, eshtablishing the database connection using sec auth, data retrieval using sql commands using ODBC interface and built-ih fuicntions, close connection, disconfigure the conn manager. [Fig 14.2]
+OLE_DB ARch - Fig 14.5
+Database Internet Connectivity
+Web Appl Server and Arch 
+
+------- Performance Tuning -------------
+
+Database tuning - To execute queries faster and reduce response time of db with minimal bottlencecks
+2ways - SQL Query performance, DBMS Per tuning
+DBMS Arch - Fig 11.1 
+---> Stored in data files
+(extends memory)
+----> SQL Cache/Proc Cache
+
+Query processing phases - Parsing, exec and fetching
+Query processing bottlencecks - CPU, RAM, APpl code, HDD, Network
+Indexing impl - Hash, B-Tree, BitMap
+Index Selectivitry 
+Rule-Based and Cost-based
+ 
+----------- Business Intelligence---------------
+
+BI is the process of converting data into wisdom by analzying the information gathered using a set of tools, processes and techniques (Fig 13.1 aRCH)
+2 types - Operational(Most-recently updated real time dataa) and Decision Support data (Historic and highly queried data)
+Data Mart & ETL Process
+12 rules of Data warehouse
+Optimizing/structuring data warehouse design - Star and Snowflake schema
+Data Analytics - Subset of BI [Explanantrory and predictive] - OLAP (ROLAP &  MOLAP)
+Rollup and Cube 
+
+-----------SPatial DB----------------------------------
+
+DB to store and query space related info (Entity and Field View)
+what to store? -> pixels/raster
+SDBMS arch
+GIs -> specific appln arch built on top of an SDBMS
+Spatial Relationships -> intersects, crosses, within, touches
+Minimum Bounding Rectangles - MBRs
+Postgres PostGIS
+Spatial measurements, functions, operators and predicates
+Spatial Indexing -> B-Tree, R-Tree (use MBRs) and variations, k-d-trees and K-D-B-Trees, Quad Trees
+Query processing -> filter and refine
+Viz. -> dot map, proportional symbol map, diagram map, choropleth maps
+
+-------------------NoSQL-----------------------------------------
+
+datafication
+schema-less, flexible and fast
+JSON or XML
+JSON - related model and nested model
+BASE - basic availability, soft state, eventual consistency
+schema-on-read insead of schema-less
+Types - Key-Value, Column-Family, Document, Graph
+Polyglot Persistence - use diff storage tech to store diff parts (data) of a single appln
+Memcached -> high perf, in memory, data caching system with a very simple API
+
+Key Value -> whole DB is a dict
+Column-Family -> good for aggregate queries and queries involve subset of columns; column family, supercolumn family (inverted indexing)
+Document -> BSON (binary JSON)
+Graph -> Nodes, edges(relations) and attributes(properties); index-free; Neo4J db - Cypher is the query lang; TinkerPop(Gremlin) is a graph traversal lang
+
+Hypertable and HBase
+
+Triple Store -> (subject, predicate, object), defines directed binary relation; restricted form of graph DB; examples -> AllegroGraph, MarkLogic, SparkleDB, Stardog; query lang -> RDQL SPARQL, RQL, SeRQL, Versa
+
+RDF -> resource description framework
+
+----------------MAP REDUCE -----------------------------
+
+
+MapReduce is a programming model and an associated implementation for processing and generating large data sets. Users specify a map function that processes a key/value pair to generate a set of intermediate key/value pairs, and a reduce function that merges all intermediate values associated with the same intermediate key.
+
+GFS -GFS abstracts details of network file access so that remote reads/writes and local reads/writes are handled (in code) identically
+
+Hadoop - (GFS + Mapreduce). Below are the components of Hadoop Arch
+Hive - HQL - Hive translates most queries to MapReduce jobs, thereby exploiting the scalability of Hadoop, while presenting a familiar SQL abstraction
+Pig - Pig provides an engine for executing data flows in parallel on Hadoop. It includes a language, Pig Latin, for expressing these data flows
+Oozie - Workflow system for multiple mapreduce jobs
+Musketeer
+
+Mapreduce types - 
+
+MRv2 YARN
+Using cloud infra
+
+Beyond MR: Spark, Flink, Storm, Samza
+On the surface of it, they all appear to be identical - in a way, they are - they offer distributed processing of Big Data, without requiring explict mapper/reducer specifications.
+Spark, Flink and Samza, can handle batch as well as streaming data. Storm does stream processing.
+So to summarize, we have Hadoop+Yarn for batch processing, Spark, Flink and Samza for batch+stream processing, Storm for stream processing, and Kafka for handling messages. Here is one way how it could all fit together.
+
+Alternative to MR:
+BSP: Bulk Synchronous Parallel (BSP) eg; Google Pregel
+
+HAMA - BSP Engine
+
+------------------------------- ML _-----------------------------------
+
+4 types - supervised, unsupervised, semisupervised, reinforcement
+
+------------------ DATA VIZ- ----------------------------
+
+Single Variable - Pichart, histogram, bargraph, Bubble plots (Sometimes)
+Multiple Variables - Multivariate
+Spatial Data - Chlorpeth maps
+Spatio _temporal Data betterments- interactivity, animation, real time streaming data viz, network-node attributes
+
+Data Science Softwares - Weka,,KNIME,RapidMiner
+--------------------------- DATA GOVERNANCE _-----------------------------------
+privacy - 
+security - 
+ethics ('Ethical' use of data involves multiple aspects!)
+trust [How (much) can we (individuals) TRUST organizations (business, government, non-profit...) to RESPONSIBLY use **our** data?]
+compliance - Legal issue on how to help ppl know what data is being used when ,by whom and for what purpose?
+governance - Data governance is a collection of processes, roles, policies, standards, and metrics that ensure the effective and efficient use of information in enabling an organization to achieve its goals. ... Data governance defines who can take what action, upon what data, in what situations, using what methods.
+
+Data Curation
+Governance, Security, Privacy - a TRINITY!

@@ -1,0 +1,67 @@
+[
+ {
+   "name": "Abhiruchi Grill Restaurant",
+   "popularity": 90,
+   "loc":[-118.4096879, 34.0175955] 
+ },
+  {
+   "name": "New Amy Church",
+   "popularity": 18,
+   "loc":[-118.3067361,34.0338421] 
+ },
+  {
+   "name": "Chipotle",
+   "popularity": 92 ,
+   "loc":[-118.2827249,34.0169153] 
+ },
+  {
+   "name": "USC Coliseum",
+   "popularity": 75,
+   "loc":[-118.2860985,34.0128125] 
+ },
+  {
+   "name": "DMV Hope St",
+   "popularity": 41,
+   "loc":[-118.2788051,34.0177621] 
+ },
+  {
+   "name": "Home",
+   "popularity": 97,
+   "loc":[-118.2900605,34.0112773] 
+ },
+  {
+   "name": "Natural History Museum",
+   "popularity": 73,
+   "loc":[-118.2887006,34.0184759] 
+ },
+  {
+   "name": "Ralphs Sally",
+   "popularity": 92,
+   "loc":[-118.2913061,34.0314205] 
+ },
+  {
+   "name": "South Broadway Street",
+   "popularity": 32,
+   "loc":[-118.2831434,34.00779] 
+ },
+  {
+   "name": "Seven Eleven",
+   "popularity": 49,
+   "loc":[-118.3088122,34.0403605] 
+ },
+  {
+   "name": "ShellPetrolStation",
+   "popularity": 77,
+   "loc":[-118.4112538,34.0247836] 
+ },
+  {
+   "name": "USC Campus Centre",
+   "popularity": 61,
+   "loc":[-118.2763635,34.0197334] 
+ },
+  {
+   "name": "W 41st Pl",
+   "popularity": 28,
+   "loc":[-118.2782551,34.0111471] 
+ }
+]

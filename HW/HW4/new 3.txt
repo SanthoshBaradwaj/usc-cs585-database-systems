@@ -1,0 +1,41 @@
+
+If S in np complete
+Q <p S 
+
+---> Q is P or NP 
+
+Let S be an NP-complete problem, and Q and R be two problems whose classification
+is unknown (i.e. we don’t know whether they are in NP, or NP-hard, etc.). We do
+know that Q is polynomial time reducible to S and S is polynomial time reducible to
+R. Mark the following statements True or False based only on the given
+information, and explain why.
+
+
+(i) Q is NP-complete
+False. Because Q <p S, Q is at most as hard as S. Because S is in NPC, Q is not
+necessary to be in NPC, e.g., it could be in P, or could be in NP but not in NPC.
+
+
+(ii) Q is NP-hard
+False. Because Q <p S, Q is at most as hard as S. Then Q is not necessary to be in
+NP-hard, e.g., it could be in P.
+
+
+(iii) R is NP-complete
+False. Because S <p R, R is at least as hard as S. Then R is not necessary to be NPC.
+It is possible to be in NP-hard but not in NPC.
+
+
+(iv) R is NP-hard
+True. Because S <p R, R is at least as hard as S. Then R in NP-hard.
+
+
+
+psuedo - weak - strong
+
+Every problem in NP can be solved in polynomial time by a nondeterministic Turing
+machine.
+
+
+2token-1token- 2018 Sprring (Qn4)
+Power to cities - MST (Spring 2018 Q6)
